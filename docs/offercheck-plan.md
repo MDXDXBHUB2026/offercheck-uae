@@ -56,8 +56,8 @@ The contracts above are the target design. What runs today (also stated in `docs
 |---|---|
 | Intake | Implemented: text cleaning only. Claim extraction not implemented yet |
 | Red-flag | Implemented: fixed rules, no LLM |
-| Verification | Not implemented yet |
-| Official-channel | Not implemented yet |
+| Verification | Built, text-only: five cross-checks (V-01 to V-05) on the cleaned text, no outside lookups. Score-neutral |
+| Official-channel | Built, text-only: links findings and named UAE authorities to existing official entries. Score-neutral |
 | Risk aggregator | Implemented: deterministic weights |
 | Drafter | Implemented: fixed template blocks, no LLM. Runs only after the user asks for a draft |
 | Audit trail | Implemented: page memory only, hash-chained, no offer or draft text |

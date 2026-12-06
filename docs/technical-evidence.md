@@ -1,6 +1,6 @@
 # Technical evidence
 
-Not served by the app. The public site has three pages (Check, Warning signs, About); this file keeps the technical detail that the removed How it works and Test Lab pages showed (owner decision, 2026-11-09). Everything here is copied from the code or from existing records; `src/lib/technicalEvidence.test.ts` fails if a figure, a step status, a holdout record or a known limitation below stops matching its source.
+Not served by the app. The public site has five pages (Analyzer, Sender check, Portals, Guidelines, About); this file keeps the technical detail that the removed How it works and Test Lab pages showed (owner decision, 2026-11-09). Everything here is copied from the code or from existing records; `src/lib/technicalEvidence.test.ts` fails if a figure, a step status, a holdout record or a known limitation below stops matching its source.
 
 ## Steps of a check
 
