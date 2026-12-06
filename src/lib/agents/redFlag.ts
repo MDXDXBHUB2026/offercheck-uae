@@ -375,6 +375,33 @@ const CARD_ITEM_ASKED = new RegExp(
   "i",
 );
 
+// GAP-9 (rules v3, owner-approved 2026-12-01): a gift card, voucher or prepaid card bought or sent as
+// payment. A card noun must be in the sentence, so "Send the OTP code" is RF-002's, not this rule's.
+// A gift the employer gives ("You will receive a gift card") has no buy or send verb aimed at the
+// candidate, and a warning ("We never ask you to buy gift cards") is negated like any other ask.
+const GIFT_CARD_NOUN =
+  String.raw`(?:gift[\s-]*(?:cards?|vouchers?|codes?)|vouchers?|prepaid\s+(?:cards?|vouchers?)|(?:google\s+play|itunes|apple|amazon|steam|razer|netflix|spotify)\s+(?:gift\s+)?(?:cards?|vouchers?|codes?))`;
+const GIFT_CARD_BOUGHT = new RegExp(String.raw`\b(?:buy(?:ing)?|purchas(?:e|ing))\b(?:\s+[^\s.!?;]+){0,8}?\s+${GIFT_CARD_NOUN}\b`, "i");
+const CODE_SENT = new RegExp(
+  String.raw`\b(?:send(?:ing)?|shar(?:e|ing)|provid(?:e|ing)|forward(?:ing)?|email(?:ing)?|whatsapp(?:ing)?|giv(?:e|ing)|submit(?:ting)?|tell(?:ing)?|read(?:ing)?\s+out)\b(?:\s+[^\s.!?;]+){0,6}?\s+(?:codes?|pins?|serial\s+numbers?|numbers?)\b`,
+  "i",
+);
+const GIFT_CARD_CUE = new RegExp(String.raw`\b${GIFT_CARD_NOUN}\b`, "i");
+
+// GAP-10 (rules v3): a visa, processing, recruitment, agency, medical, ticket or training cost taken
+// out of the first salary or wages. "Medical insurance" is a payroll deduction, not a cost to recover,
+// and tax, pension and loan deductions have no cost word. A negator before the verb in the same
+// clause ("No amount will be deducted", "nothing is deducted") clears it.
+const DEDUCT_NOT_NEGATED = String.raw`(?<!\b(?:no|nothing|none|never|not|n['’]t|without)\b[^.!?;\n]{0,30})`;
+const DEDUCT_VERB = String.raw`(?:deduct\w*|recover\w*|recoup\w*|withh[eo]ld\w*|subtract\w*|(?:taken|cut|adjusted)\s+(?:from|out\s+of|against))`;
+const WAGES = String.raw`(?:salary|salaries|wages?|payroll|pay\s?check|paycheque)`;
+const DEDUCT_FROM_SALARY = new RegExp(
+  String.raw`${DEDUCT_NOT_NEGATED}\b${DEDUCT_VERB}\b[^.!?;\n]{0,80}?\b${WAGES}\b|${DEDUCT_NOT_NEGATED}\b(?:from|out\s+of|against)\s+(?:your\s+|the\s+)?(?:first|1st|initial)\b[^.!?;\n]{0,30}?\b${WAGES}\b[^.!?;\n]{0,40}?\b${DEDUCT_VERB}\b`,
+  "i",
+);
+const RECOVERED_COST_CUE =
+  /\b(?:visas?|processing|recruitment|agency|medical(?!\s+(?:insurance|cover(?:age)?|plans?|polic(?:y|ies)|premiums?|allowance))|tickets?|air\s?fares?|flights?|training)\b/i;
+
 export const RULES: Rule[] = [
   {
     id: "RF-001",
@@ -408,6 +435,11 @@ export const RULES: Rule[] = [
           `\\b(?:keep|have)\\b${NOT_THE_CANDIDATES_COST}{0,40}?\\b(?:fees?|charges|deposits?)\\b(?:\\s+[\\w,]+){0,4}?\\s+ready\\b`,
           "i",
         ),
+        // GAP-9: a gift card, voucher or prepaid card bought, or its codes sent, as payment.
+        GIFT_CARD_BOUGHT,
+        { pattern: CODE_SENT, cue: GIFT_CARD_CUE },
+        // GAP-10: a visa, processing, agency, medical, ticket or training cost deducted from the first salary.
+        { pattern: DEDUCT_FROM_SALARY, cue: RECOVERED_COST_CUE },
       ],
       EMPLOYER_COVERS_COST,
       /\b(?:charg\w*|fees?|deposits?)\b/i,

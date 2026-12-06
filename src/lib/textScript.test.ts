@@ -125,8 +125,8 @@ describe("languageNotice (LANG-1)", () => {
 describe("languageNotice over the eval sets (LANG-1 false-alarm check)", () => {
   const all = [...EVAL_OFFERS, ...HOLDOUT_OFFERS, ...HOLDOUT_2_OFFERS];
 
-  it("covers the 43 dev cases and both holdout sets (77 cases)", () => {
-    expect([EVAL_OFFERS.length, HOLDOUT_OFFERS.length, HOLDOUT_2_OFFERS.length]).toEqual([43, 18, 16]);
+  it("covers the 55 dev cases and both holdout sets (89 cases)", () => {
+    expect([EVAL_OFFERS.length, HOLDOUT_OFFERS.length, HOLDOUT_2_OFFERS.length]).toEqual([55, 18, 16]);
   });
 
   it("tier 1 triggers on S12 only", () => {

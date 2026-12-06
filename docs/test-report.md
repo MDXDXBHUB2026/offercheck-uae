@@ -2,6 +2,19 @@
 
 As of 2026-11-08, updated for QA round 2 (LANG-2 and COPY-1, the QA round 2 commit, see git log) on top of the QA fix batch `34903e2` (UX-1, LANG-1, nav "Soon" badge, approval wording). Every number gives its source. No automated test here ran against a live URL. The live site was checked by hand; see "Manual post-deploy QA (live site)" below.
 
+## Rules v3: gift card (GAP-9) and salary deduction (GAP-10), RF-001 only (2026-12-01)
+
+Owner approval (Manoj Rajan, 2026-12-01) for `src/lib/agents/redFlag.ts`, two items only. Tuned, not blind: the cases were written with the fix, and no holdout was run on it. `scoring.ts` is unchanged, the rules stay deterministic with no model, and the new RF-001 patterns are not in the client bundle (see below).
+
+Source: `npx vitest run` on branch `rules-9`, Windows 11, Node 24.19.0: **3,957 tests in 72 files, 3,957 passed**, three runs in a row (63.6, 65.2 and 76.6 s, on a busier machine than the earlier runs). Before (`main` after merge #8, `d1f0429`): 3,840 in 71 files, which includes the one test merge #8 added (the favicon rewrite). The 117 added tests: 21 in the new `src/lib/agents/redFlag.rules9.test.ts`, and one per new case in the suites that loop over the dev set (`eval.test.ts`, `baseline.test.ts`, `coverage.test.ts`, `textScript.test.ts`, `autoRedact.test.ts`, `verification.test.ts`).
+
+- **Dev eval:** 55 cases (43 plus 12: G01 to G06 gift card, D01 to D06 salary deduction; 3 scam and 3 genuine for each item). 54 of 55 passed (S12 is still the known miss); TP 23, FP 1, FN 1, TN 30; precision and recall 23 of 24. Tuned, not blind. `docs/technical-evidence.md` has the same counts.
+- **Baseline guard** (`baseline.test.ts`): the 43 earlier dev cases, the holdout 1, holdout 2 and holdout 3 cases, the 4 sample offers, the 2 agent fixtures and the hero examples all keep exactly the outcome they had: no existing case changed. The 12 new cases were added to `baseline.json` (additions only, no existing entry touched) with the outcome the rules gave them before the change: all 12 scored 0, Low, no finding. Only these changed: G01 to G03 and D01 to D03 (now 60, High, RF-001), and the two gift-card warnings G04 and G06 (still 0, Low, now with the 0-point RF-001-W). G05 and D04 to D06 are unchanged.
+- **Not flagged, as asked:** tax, pension, insurance (including medical insurance) and loan deductions; `No amount will be deducted`; `Salary is paid on the last working day`; employer-pays wording; gift-card scam warnings (0-point warning finding only).
+- **Known cost, in `docs/known-limitations.md`:** an honest line that asks staff to buy gift cards, and a training or ticket cost recovered from salary only if the person leaves early, score High.
+- **Locked file:** `redFlag.ts` sha256 prefix `f07120c42ecf93e4` (full value in `docs/locked-files.md`; before `e79e26411ed1c23e`). `holdout2.test.ts` and `holdout3.test.ts` carry the new current-file prefix; their recorded run prefixes are unchanged.
+- **Test fragility (not a product defect):** `actionKit.test.ts` › "every Low result shows the line" renders every Low result in five states. It takes 6 to 7 s alone, but with six more Low dev cases it passed the 20 s limit under full-suite load in 7 of 9 runs. The test has its own 60 s limit (merge #8 gave it `60_000`; this change keeps it once, as `LOW_RESULTS_TIMEOUT_MS`, with its reason). Merge #8 also added `.gitattributes` (`*.css text eol=lf`), which fixes the three CRLF-checkout failures in `aistudioPort.test.ts` that were seen at `7489d15`.
+
 ## Production Phase 7: audit panel removed, Sender check added (2026-11-24)
 
 Source: `npx vitest run` on branch `phase-7`: **3,839 tests in 71 files**. Before (Phase 6 merge, `398609a`): 3,606 tests in 70 files (3 of those failed in the fresh worktree used for the count: `aistudioPort.test.ts`, three CSS-pattern tests, because a fresh Windows checkout has CRLF line endings (`core.autocrlf=true`) and the tests match `

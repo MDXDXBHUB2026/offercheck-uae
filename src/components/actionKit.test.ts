@@ -217,6 +217,9 @@ describe("a Low or Medium result is never a clearance", () => {
     expect([clearanceLineShown("low"), clearanceLineShown("medium"), clearanceLineShown("high")]).toEqual([true, true, false]);
   });
 
+  // Every Low result is rendered in five states, so this test grows with the eval set. Rules v3 added six
+  // Low dev cases and the default 20 s limit was passed under full-suite load (about 6 s alone), so it has its own.
+  const LOW_RESULTS_TIMEOUT_MS = 60_000;
   it.each(["en", "ar"] as const)("%s: every Low result shows the line, in every coverage state, with or without a finding", (lang) => {
     nav.lang = lang;
     const line = lang === "en" ? NOT_A_CLEARANCE : AR[NOT_A_CLEARANCE];
@@ -229,7 +232,7 @@ describe("a Low or Medium result is never a clearance", () => {
       }
     }
     nav.lang = "en";
-  }, 60_000);
+  }, LOW_RESULTS_TIMEOUT_MS);
 
   it("every Medium result shows it too, and a High result does not", () => {
     for (const result of bands.medium) expect(textOf(card(result))).toContain(NOT_A_CLEARANCE);

@@ -24,7 +24,7 @@ const HOLDOUT_2_HASHES = {
   ranOnRedFlagSha256: "05d05e13d896352e32624e905fd271fb88a4ada86549ff1dbd522cbda23d41ef",
   // sha256 prefix, first 16 hex characters. Pre-merge H53 follow-up (b0506f5); was 4e979a0ce59d2144
   // (round 2, 89098d1), 87a170e72f33484a (part 1 freeze, 656139e), before that c4abfc00e371ccfd.
-  redFlagSha256Prefix: "e79e26411ed1c23e",
+  redFlagSha256Prefix: "f07120c42ecf93e4",
 };
 
 const SOURCE = "src/lib/agents/eval/holdout2.ts";

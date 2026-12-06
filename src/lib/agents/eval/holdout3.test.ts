@@ -20,9 +20,9 @@ const HOLDOUT_3_HASHES = {
   fileSha256: "0da40072e24119f5a9768c706e72e877e6b8d38da3d116e1155ac0e39d91b629",
   // redFlag.ts when the set ran: the Phase 8 freeze (656139e, recorded at 7b979c9).
   ranOnRedFlagSha256: "87a170e72f33484a0d81997b9e6030e751634bf63356cef6a72ebb6c3bcc7352",
-  // The current file: sha256 prefix, first 16 hex characters. Pre-merge H53 follow-up (b0506f5); was
+  // The current file: sha256 prefix, first 16 hex characters. Rules v3 (GAP-9 and GAP-10, 2026-12-01); was e79e26411ed1c23e after the pre-merge H53 follow-up (b0506f5); was
   // 4e979a0ce59d2144 at the round 2 freeze (89098d1).
-  redFlagSha256Prefix: "e79e26411ed1c23e",
+  redFlagSha256Prefix: "f07120c42ecf93e4",
 };
 
 const SOURCE = "src/lib/agents/eval/holdout3.ts";
