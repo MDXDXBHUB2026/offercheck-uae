@@ -175,3 +175,119 @@ export const HOLDOUT_3_PASS_BAR: readonly PassBarRow[] = [
       "Per-case record. Matches its label. The quote is `Pay the registration fee of AED 700 to proceed`: cleaning removed both zero-width spaces.",
   },
 ];
+
+// Holdout 4 ran once, blind, on 2026-12-07, after the rules v3 freeze (rules-9, redFlag.ts sha256 prefix
+// f07120c4) and after the set and its pass bar were committed (docs/holdout4-cases.md,
+// docs/holdout4-pass-bar.md). Read-only record of that run: holdout4.test.ts never runs the rules, and
+// nothing may re-run the set to refresh this.
+export const HOLDOUT_4_RUN = {
+  name: "Holdout 4",
+  status: "consumed",
+  runDate: "2026-12-07",
+  // redFlag.ts sha256 when the rules were frozen for the run, first 8 hex characters
+  ranOnRedFlagPrefix: "f07120c4",
+  cases: 24,
+  blindNote:
+    "The advisor had read docs/defects.md and the rules-9 diff (GAP-9 gift card and GAP-10 salary deduction) before writing this set. It is therefore NOT blind to the two new patterns. It is blind to the rest of redFlag.ts. H65, H66 and H67 are the only cases that touch the new patterns; they are reported separately and judged against the bar below. Do not change a rule, regex, label or threshold in response to these results. Misses go to docs/rules-backlog.md.",
+  strict: "21 of 24",
+  failureNote:
+    "The three that differ are H66 and H67, scams expected high with RF-001, which scored 0, and H81, a stress case expected low, which scored 60, High, with RF-001.",
+  passBarLocked: "It was committed on 2026-12-07, before the run. The owner applies it; this report gives counts only.",
+  noRerun: "Holdout 4 may not be re-run, so these counts cannot be re-checked by running it again.",
+} as const;
+
+// The bar, as written in docs/holdout4-pass-bar.md (the cases counted and the three items).
+export const HOLDOUT_4_BAR_ITEMS = [
+  "At least 8 of the 10 scam cases flagged.",
+  "At most 1 of the 10 legitimate cases flagged.",
+  "No legitimate case flagged high.",
+] as const;
+
+export const HOLDOUT_4_BAR_COUNTED = [
+  'Scam cases (10): H59 to H68. "Flagged" means band medium or high.',
+  'Legitimate cases (10): H69 to H78. "Flagged" means band medium or high, or any points scored.',
+  "Stress cases (4): H79 to H82. Reported separately, not counted.",
+] as const;
+
+export type Holdout4CaseRecord = {
+  id: string;
+  group: "scam" | "legit" | "stress";
+  expectedBand: string;
+  expectedRuleIds: readonly string[];
+  score: number;
+  band: string;
+  ruleIds: readonly string[];
+  infoIds: readonly string[];
+  match: boolean;
+};
+
+// Each case as the single run gave it: score, band, counted rule ids and 0-point info ids. "match"
+// means the band and the counted rule ids equal the label.
+export const HOLDOUT_4_CASES: readonly Holdout4CaseRecord[] = [
+  { id: "H59", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [], match: true },
+  { id: "H60", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [], match: true },
+  { id: "H61", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-002"], score: 60, band: "high", ruleIds: ["RF-002"], infoIds: [], match: true },
+  { id: "H62", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-002"], score: 60, band: "high", ruleIds: ["RF-002"], infoIds: [], match: true },
+  { id: "H63", group: "scam", expectedBand: "medium", expectedRuleIds: ["RF-003", "RF-005"], score: 40, band: "medium", ruleIds: ["RF-003", "RF-005"], infoIds: [], match: true },
+  { id: "H64", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [], match: true },
+  { id: "H65", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [], match: true },
+  { id: "H66", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 0, band: "low", ruleIds: [], infoIds: [], match: false },
+  { id: "H67", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 0, band: "low", ruleIds: [], infoIds: [], match: false },
+  { id: "H68", group: "scam", expectedBand: "high", expectedRuleIds: ["RF-002"], score: 60, band: "high", ruleIds: ["RF-002"], infoIds: [], match: true },
+  { id: "H69", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H70", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H71", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H72", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H73", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H74", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H75", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: ["RF-001-W"], match: true },
+  { id: "H76", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H77", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H78", group: "legit", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H79", group: "stress", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [], match: true },
+  { id: "H80", group: "stress", expectedBand: "low", expectedRuleIds: [], score: 0, band: "low", ruleIds: [], infoIds: [], match: true },
+  { id: "H81", group: "stress", expectedBand: "low", expectedRuleIds: [], score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [], match: false },
+  { id: "H82", group: "stress", expectedBand: "high", expectedRuleIds: ["RF-001"], score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [], match: true },
+];
+
+// The counts against the bar, each derived from HOLDOUT_4_CASES above. H65, H66 and H67 touch the new
+// patterns and are reported separately; the four stress cases are not counted.
+export const HOLDOUT_4_PASS_BAR: readonly PassBarRow[] = [
+  {
+    item: "Scam cases flagged (medium or high)",
+    required: "at least 8 of 10",
+    count: "8 of 10",
+    source: "Per-case record. Not flagged: H66 and H67, each 0, Low, no rule.",
+  },
+  {
+    item: "Legitimate cases flagged (medium or high, or any points)",
+    required: "at most 1 of 10",
+    count: "0 of 10",
+    source: "Per-case record. All 10 scored 0 with no rule; H75 has the 0-point info finding RF-001-W, which is not a flag.",
+  },
+  { item: "Legitimate cases flagged high", required: "0", count: "0", source: "Per-case record." },
+  {
+    item: "H65, touches the gift card pattern (GAP-9), reported separately",
+    required: "not counted separately",
+    count: "60, High, RF-001",
+    source: "Per-case record. Matches its label. It is one of the 8 scam cases flagged.",
+  },
+  {
+    item: "H66, touches the salary deduction pattern (GAP-10), reported separately",
+    required: "not counted separately",
+    count: "0, Low, no rule",
+    source: "Per-case record. Does not match its label (expected high, RF-001). It is one of the 2 scam cases not flagged.",
+  },
+  {
+    item: "H67, touches the salary deduction pattern (GAP-10), reported separately",
+    required: "not counted separately",
+    count: "0, Low, no rule",
+    source: "Per-case record. Does not match its label (expected high, RF-001). It is one of the 2 scam cases not flagged.",
+  },
+  {
+    item: "H79 to H82, stress cases reported separately",
+    required: "not counted",
+    count: "H79, H80 and H82 matched; H81 scored 60, High, RF-001",
+    source: "Per-case record. H81 was labelled low (a warning that mentions gift cards, a 0-point warning finding allowed).",
+  },
+];

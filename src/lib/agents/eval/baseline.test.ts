@@ -7,8 +7,9 @@ import BASELINE from "./baseline.json";
 import { HOLDOUT_OFFERS } from "./holdout";
 import { HOLDOUT_2_OFFERS } from "./holdout2";
 import { HOLDOUT_3_OFFERS } from "./holdout3";
+import { HOLDOUT_4_OFFERS } from "./holdout4";
 import { EVAL_OFFERS } from "./offers";
-import { HOLDOUT_3_CASES } from "./records";
+import { HOLDOUT_3_CASES, HOLDOUT_4_CASES } from "./records";
 
 // Phase 8 regression guard (2026-11-20). baseline.json holds score, band, rule ids and info ids for
 // every case as they were before the rules v2 cycle, with redFlag.ts at sha256 c4abfc00e371ccfd...
@@ -20,9 +21,10 @@ import { HOLDOUT_3_CASES } from "./records";
 // Holdout 3 is not in baseline.json: it ran once, blind, after the Phase 8 freeze. Its reference is
 // its read-only per-case record (records.ts), compared the same way, output with output. This guard
 // grades nothing: the blind result stays as recorded, and any change here is a tuned result.
+// Holdout 4 (blind, 2026-12-07, rules v3) is compared the same way against its record; nothing in it has changed.
 
 type Outcome = { score: number; band: string; ruleIds: string[]; infoIds: string[] };
-type SetName = Exclude<keyof typeof BASELINE, "heroExamples"> | "holdout3";
+type SetName = Exclude<keyof typeof BASELINE, "heroExamples"> | "holdout3" | "holdout4";
 
 const HOLDOUT_3_REFERENCE: Record<string, Outcome> = Object.fromEntries(
   HOLDOUT_3_CASES.map((record) => [
@@ -30,8 +32,18 @@ const HOLDOUT_3_REFERENCE: Record<string, Outcome> = Object.fromEntries(
     { score: record.score, band: record.band, ruleIds: [...record.ruleIds].sort(), infoIds: [...record.infoIds].sort() },
   ]),
 );
+const HOLDOUT_4_REFERENCE: Record<string, Outcome> = Object.fromEntries(
+  HOLDOUT_4_CASES.map((record) => [
+    record.id,
+    { score: record.score, band: record.band, ruleIds: [...record.ruleIds].sort(), infoIds: [...record.infoIds].sort() },
+  ]),
+);
 const reference = (name: SetName) =>
-  name === "holdout3" ? HOLDOUT_3_REFERENCE : (BASELINE[name] as Record<string, Outcome>);
+  name === "holdout3"
+    ? HOLDOUT_3_REFERENCE
+    : name === "holdout4"
+      ? HOLDOUT_4_REFERENCE
+      : (BASELINE[name] as Record<string, Outcome>);
 
 const CHANGED: Partial<Record<SetName, Record<string, { defect: string; now: Outcome }>>> = {
   devEval: {
@@ -78,6 +90,7 @@ const SETS: Record<SetName, readonly { id: string; text: string }[]> = {
     { id: "LEGIT_OFFER", text: LEGIT_OFFER },
   ],
   holdout3: HOLDOUT_3_OFFERS,
+  holdout4: HOLDOUT_4_OFFERS,
 };
 
 describe("Phase 8 baseline", () => {

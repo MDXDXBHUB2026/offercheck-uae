@@ -14,6 +14,10 @@ import {
   HOLDOUT_3_BAR_ITEMS,
   HOLDOUT_3_PASS_BAR,
   HOLDOUT_3_RUN,
+  HOLDOUT_4_BAR_COUNTED,
+  HOLDOUT_4_BAR_ITEMS,
+  HOLDOUT_4_PASS_BAR,
+  HOLDOUT_4_RUN,
 } from "./agents/eval/records";
 
 // docs/technical-evidence.md is not served by the app. Every figure in it must be reproducible:
@@ -116,6 +120,16 @@ describe("docs/technical-evidence.md", () => {
     for (const line of HOLDOUT_3_BAR_ITEMS) expect(DOC).toContain(`- ${line}`);
     for (const line of HOLDOUT_3_BAR_COUNTED) expect(DOC).toContain(`- ${line}`);
     for (const row of HOLDOUT_3_PASS_BAR) expect(DOC).toContain(`| ${row.item} | ${row.required} | ${row.count} | ${row.source} |`);
+    const h4 = HOLDOUT_4_RUN;
+    expect(DOC).toContain(`Ran once, blind, on ${h4.runDate}, after the rules were frozen at \`redFlag.ts\` sha256 \`${h4.ranOnRedFlagPrefix}…\`.`);
+    expect(DOC).toContain(`Cases: ${h4.cases}.`);
+    expect(DOC).toContain(h4.blindNote);
+    expect(DOC).toContain(`**Result:** ${h4.strict} matched their labels. ${h4.failureNote}`);
+    expect(DOC).toContain(h4.passBarLocked);
+    expect(DOC).toContain(h4.noRerun);
+    for (const line of HOLDOUT_4_BAR_ITEMS) expect(DOC).toContain(`- ${line}`);
+    for (const line of HOLDOUT_4_BAR_COUNTED) expect(DOC).toContain(`- ${line}`);
+    for (const row of HOLDOUT_4_PASS_BAR) expect(DOC).toContain(`| ${row.item} | ${row.required} | ${row.count} | ${row.source} |`);
     const holdouts = DOC.slice(DOC.indexOf("## Holdouts"), DOC.indexOf("## Known limitations"));
     expect(holdouts).not.toMatch(/\bPASS\b|\bFAIL\b/);
     expect(holdouts).not.toMatch(/bar is met|meets the bar|fails the bar|bar passed|bar failed|bar is not met/i);
