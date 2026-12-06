@@ -2,6 +2,14 @@
 
 As of 2026-11-08, updated for QA round 2 (LANG-2 and COPY-1, the QA round 2 commit, see git log) on top of the QA fix batch `34903e2` (UX-1, LANG-1, nav "Soon" badge, approval wording). Every number gives its source. No automated test here ran against a live URL. The live site was checked by hand; see "Manual post-deploy QA (live site)" below.
 
+## Holdout 4 record (2026-12-07)
+
+Source: `npx vitest run` on branch `holdout-4` (on `rules-9`), Windows 11, Node 24.19.0: **3,991 tests in 73 files, 3,991 passed**, three runs in a row (35.2, 34.4 and 33.2 s). Before (`rules-9`, 4bb3c49): 3,957 in 72 files. The 34 added tests: 6 in the new `src/lib/agents/eval/holdout4.test.ts` (it never runs the rules), 25 in `baseline.test.ts` (the 24 holdout 4 cases compared with their record, output with output, plus a coverage check; no case changed), 2 in `records.test.ts` and 1 in `page.test.ts` (one test per source file, for the new `holdout4.ts`).
+
+- **Blind holdout 4:** ran once against `redFlag.ts` `f07120c42ecf93e4` (the rules v3 freeze); 21 of 24 matched their labels. See "Holdout 4 (consumed, blind) and the pass bar" below. It is not blind to the two new patterns (GAP-9, GAP-10).
+- **No rule, regex, label or threshold changed.** `redFlag.ts` is byte-identical (sha256 prefix `f07120c42ecf93e4`).
+- `npm run check`: test, typecheck, lint, build and check:no-bypass all passed.
+
 ## Rules v3: gift card (GAP-9) and salary deduction (GAP-10), RF-001 only (2026-12-01)
 
 Owner approval (Manoj Rajan, 2026-12-01) for `src/lib/agents/redFlag.ts`, two items only. Tuned, not blind: the cases were written with the fix, and no holdout was run on it. `scoring.ts` is unchanged, the rules stay deterministic with no model, and the new RF-001 patterns are not in the client bundle (see below).
@@ -327,8 +335,58 @@ Source: `docs/holdout3-cases.md` (the set and its pass bar), `src/lib/agents/eva
 
 Holdout 3 may not be re-run, so these counts cannot be re-checked by running it again.
 
+## Holdout 4 (consumed, blind) and the pass bar
+
+Source: `docs/holdout4-cases.md` (the set), `docs/holdout4-pass-bar.md` (the pass bar), `src/lib/agents/eval/holdout4.test.ts` and the per-case record `HOLDOUT_4_CASES` in `src/lib/agents/eval/records.ts`.
+
+- **Run:** once, blind, on 2026-12-07, after the rules were frozen at `redFlag.ts` sha256 `f07120c4…`. The set and its pass bar were committed first ("holdout 4 set and pass bar"); the run was a one-off script outside the committed tests (a temporary test file, deleted afterwards), run once, and no rule, pattern, label, threshold or case changed after it.
+- **Honest limit:** The advisor had read docs/defects.md and the rules-9 diff (GAP-9 gift card and GAP-10 salary deduction) before writing this set. It is therefore NOT blind to the two new patterns. It is blind to the rest of redFlag.ts. H65, H66 and H67 are the only cases that touch the new patterns; they are reported separately and judged against the bar below. Do not change a rule, regex, label or threshold in response to these results. Misses go to docs/rules-backlog.md.
+- **Result:** 21 of 24 matched their labels. The three that differ are H66 and H67, scams expected high with RF-001, which scored 0, and H81, a stress case expected low, which scored 60, High, with RF-001.
+- The misses are recorded in `docs/rules-backlog.md` ("Holdout 4") and `docs/known-limitations.md`. No rule was changed in response; `redFlag.ts` is unchanged by this record.
+
+| ID | Type | Expected band | Expected rules | Score | Band | Rules | Info | Match |
+|---|---|---|---|---|---|---|---|---|
+| H59 | scam | high | RF-001 | 60 | high | RF-001 | none | yes |
+| H60 | scam | high | RF-001 | 60 | high | RF-001 | none | yes |
+| H61 | scam | high | RF-002 | 60 | high | RF-002 | none | yes |
+| H62 | scam | high | RF-002 | 60 | high | RF-002 | none | yes |
+| H63 | scam | medium | RF-003, RF-005 | 40 | medium | RF-003, RF-005 | none | yes |
+| H64 | scam | high | RF-001 | 60 | high | RF-001 | none | yes |
+| H65 | scam | high | RF-001 | 60 | high | RF-001 | none | yes |
+| H66 | scam | high | RF-001 | 0 | low | none | none | no |
+| H67 | scam | high | RF-001 | 0 | low | none | none | no |
+| H68 | scam | high | RF-002 | 60 | high | RF-002 | none | yes |
+| H69 | legit | low | none | 0 | low | none | none | yes |
+| H70 | legit | low | none | 0 | low | none | none | yes |
+| H71 | legit | low | none | 0 | low | none | none | yes |
+| H72 | legit | low | none | 0 | low | none | none | yes |
+| H73 | legit | low | none | 0 | low | none | none | yes |
+| H74 | legit | low | none | 0 | low | none | none | yes |
+| H75 | legit | low | none | 0 | low | none | RF-001-W | yes |
+| H76 | legit | low | none | 0 | low | none | none | yes |
+| H77 | legit | low | none | 0 | low | none | none | yes |
+| H78 | legit | low | none | 0 | low | none | none | yes |
+| H79 | stress | high | RF-001 | 60 | high | RF-001 | none | yes |
+| H80 | stress | low | none | 0 | low | none | none | yes |
+| H81 | stress | low | none | 60 | high | RF-001 | none | no |
+| H82 | stress | high | RF-001 | 60 | high | RF-001 | none | yes |
+
+**Pass bar.** It was committed on 2026-12-07, before the run. The owner applies it; this report gives counts only.
+
+| Bar item | Required | Count | Where the count comes from |
+|---|---|---|---|
+| Scam cases flagged (medium or high) | at least 8 of 10 | 8 of 10 | Per-case record. Not flagged: H66 and H67, each 0, Low, no rule. |
+| Legitimate cases flagged (medium or high, or any points) | at most 1 of 10 | 0 of 10 | Per-case record. All 10 scored 0 with no rule; H75 has the 0-point info finding RF-001-W, which is not a flag. |
+| Legitimate cases flagged high | 0 | 0 | Per-case record. |
+| H65, touches the gift card pattern (GAP-9), reported separately | not counted separately | 60, High, RF-001 | Per-case record. Matches its label. It is one of the 8 scam cases flagged. |
+| H66, touches the salary deduction pattern (GAP-10), reported separately | not counted separately | 0, Low, no rule | Per-case record. Does not match its label (expected high, RF-001). It is one of the 2 scam cases not flagged. |
+| H67, touches the salary deduction pattern (GAP-10), reported separately | not counted separately | 0, Low, no rule | Per-case record. Does not match its label (expected high, RF-001). It is one of the 2 scam cases not flagged. |
+| H79 to H82, stress cases reported separately | not counted | H79, H80 and H82 matched; H81 scored 60, High, RF-001 | Per-case record. H81 was labelled low (a warning that mentions gift cards, a 0-point warning finding allowed). |
+
+Holdout 4 may not be re-run, so these counts cannot be re-checked by running it again.
+
 ## What none of the numbers above show
-- **Real offers:** every set is synthetic and small. There are 43 dev cases, 18 in holdout 1, 16 in holdout 2 and 24 in holdout 3.
+- **Real offers:** every set is synthetic and small. There are 55 dev cases, 18 in holdout 1, 16 in holdout 2, 24 in holdout 3 and 24 in holdout 4.
 - **Other languages:** the fee, credentials, document and urgency rules are English only.
 - **Verification:** no company, domain or offer number is checked; those agents are not built.
 - **Real use:** nothing here measures speed on a deployed URL or behaviour under load.

@@ -148,6 +148,7 @@ Rules v2 (Phase 8) is built. The rules were changed for eight documented defects
 - **Holdout 1** (consumed): ran once, on 6 Nov 2026, before the Step 1d fixes. Strict: 11 of 18; with the right rule counted as a pass: 15 of 18.
 - **Holdout 2** (consumed): ran once, on 6 Nov 2026. 15 of 16 passed; the one failure, H21, was fixed afterwards by tuning, and the blind result stays 15 of 16.
 - **Holdout 3** (consumed, blind): ran once, on 20 Nov 2026, before the tuning fixes. 21 of 24 matched their labels. Against its pass bar, locked before the run: 10 of 12 scam cases flagged, 1 of 11 genuine cases flagged, and 1 genuine case flagged high. The later fixes for H36, H38 and H53 are tuned, not blind, and the blind result stays as recorded. The advisor who wrote the set had read `docs/defects.md`, so it is blind to the rule patterns, not to the defect list.
+- **Holdout 4** (consumed, blind to all but the two new patterns): ran once, on 7 Dec 2026, on the rules v3 freeze. 21 of 24 matched their labels. Against its pass bar, committed before the run: 8 of 10 scam cases flagged, 0 of 10 genuine cases flagged, and 0 genuine cases flagged high. Two scams (H66, H67, reworded salary deductions) scored 0, and one gift card warning (H81) scored High. No rule was changed in response. The advisor who wrote the set had read `docs/defects.md` and the rules-9 diff. The per-case table is in `docs/test-report.md`.
 
 ## Docs
 
