@@ -132,10 +132,10 @@ describe("coverage states", () => {
   });
 });
 
-// Hard gate: every one of the 77 eval cases keeps exactly the result it shows today.
-describe("Stage 1 gate: the 77 eval cases keep their current results", () => {
-  it("covers 43 dev cases and both holdout sets", () => {
-    expect([EVAL_OFFERS.length, HOLDOUT_OFFERS.length, HOLDOUT_2_OFFERS.length]).toEqual([43, 18, 16]);
+// Hard gate: every one of the 89 eval cases keeps exactly the result it shows today.
+describe("Stage 1 gate: the 89 eval cases keep their current results", () => {
+  it("covers 55 dev cases and both holdout sets", () => {
+    expect([EVAL_OFFERS.length, HOLDOUT_OFFERS.length, HOLDOUT_2_OFFERS.length]).toEqual([55, 18, 16]);
   });
 
   it.each(ALL_EVAL.map((offer) => [offer.id, offer.text] as const))("%s: same notice tier and chip as before", (_id, text) => {
@@ -150,7 +150,7 @@ describe("Stage 1 gate: the 77 eval cases keep their current results", () => {
     );
   });
 
-  it("every case that reads as English today is full coverage (74 of 77; S12 is Arabic)", () => {
+  it("every case that reads as English today is full coverage (86 of 89; S12 is Arabic)", () => {
     const notFull = ALL_EVAL.filter((offer) => coverageOf(detectLanguage(offer.text)) !== "full").map((offer) => offer.id);
     expect(notFull).toEqual(ALL_EVAL.filter((offer) => languageNotice(offer.text) !== null).map((offer) => offer.id));
   });
@@ -338,9 +338,9 @@ describe("LANG-4: two bands for the English-word share", () => {
     expect(isUncertainEnglish("Yalla idfa3 rusoom al iqama")).toBe(false);
   });
 
-  it("all 76 Latin-script eval cases stay clearly English (no banner); S12 is still caught by the script check", () => {
+  it("all 88 Latin-script eval cases stay clearly English (no banner); S12 is still caught by the script check", () => {
     const latin = ALL_EVAL.filter((offer) => languageNotice(offer.text) === null);
-    expect(latin).toHaveLength(76);
+    expect(latin).toHaveLength(88);
     for (const offer of latin) expect(detectLanguage(offer.text), offer.id).toBe("en");
     expect(Math.min(...latin.map((offer) => share(offer.text)))).toBeGreaterThan(0.44);
     for (const offer of ALL_EVAL) expect(isUncertainEnglish(offer.text), offer.id).toBe(false);

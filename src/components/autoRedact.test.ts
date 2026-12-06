@@ -110,8 +110,8 @@ describe("the score is the same with and without masking", () => {
   ];
   const NUMBERS_LINE = `\nPassport ${PASSPORT}, Emirates ID ${EMIRATES_ID}, IBAN ${IBAN}.`;
 
-  it("covers the 4 samples and all 77 eval cases", () => {
-    expect(texts).toHaveLength(4 + 77);
+  it("covers the 4 samples and all 89 eval cases", () => {
+    expect(texts).toHaveLength(4 + 89);
   });
 
   it.each(texts)("%s: same score, band and findings, as written and with ID, passport and IBAN numbers added", (_name, text) => {

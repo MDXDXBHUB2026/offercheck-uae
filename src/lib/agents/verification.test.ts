@@ -259,8 +259,8 @@ describe("score-neutral: the score, bands and findings are what they were before
     ...[...EVAL_OFFERS, ...HOLDOUT_OFFERS, ...HOLDOUT_2_OFFERS].map((offer): [string, string] => [offer.id, offer.text]),
   ];
 
-  it("covers the 4 samples and all 77 eval cases", () => {
-    expect(texts.length).toBe(2 + 4 + 77);
+  it("covers the 4 samples and all 89 eval cases", () => {
+    expect(texts.length).toBe(2 + 4 + 89);
   });
 
   it.each(texts)("%s", (_name, text) => {

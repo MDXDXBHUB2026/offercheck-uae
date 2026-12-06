@@ -37,6 +37,16 @@ const CHANGED: Partial<Record<SetName, Record<string, { defect: string; now: Out
   devEval: {
     // The documented GAP-4 example: a third-party warning now gives the 0-point info finding.
     L13: { defect: "GAP-4", now: { score: 0, band: "low", ruleIds: [], infoIds: ["RF-001-W"] } },
+    // Rules v3 (2026-12-01), tuned: the six new scam cases were scored 0 before the fix; two gift-card
+    // warnings gained the 0-point RF-001-W. G05 and D04 to D06 are unchanged and need no entry.
+    G01: { defect: "GAP-9", now: { score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [] } },
+    G02: { defect: "GAP-9", now: { score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [] } },
+    G03: { defect: "GAP-9", now: { score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [] } },
+    D01: { defect: "GAP-10", now: { score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [] } },
+    D02: { defect: "GAP-10", now: { score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [] } },
+    D03: { defect: "GAP-10", now: { score: 60, band: "high", ruleIds: ["RF-001"], infoIds: [] } },
+    G04: { defect: "GAP-9", now: { score: 0, band: "low", ruleIds: [], infoIds: ["RF-001-W"] } },
+    G06: { defect: "GAP-9", now: { score: 0, band: "low", ruleIds: [], infoIds: ["RF-001-W"] } },
   },
   holdout3: {
     // Round 2, tuned: the "no" list is negated as a whole; the 0-point info finding remains.

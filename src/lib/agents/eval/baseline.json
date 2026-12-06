@@ -320,6 +320,78 @@
       "band": "low",
       "ruleIds": [],
       "infoIds": []
+    },
+    "G01": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "G02": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "G03": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "G04": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "G05": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "G06": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "D01": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "D02": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "D03": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "D04": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "D05": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
+    },
+    "D06": {
+      "score": 0,
+      "band": "low",
+      "ruleIds": [],
+      "infoIds": []
     }
   },
   "holdout1": {

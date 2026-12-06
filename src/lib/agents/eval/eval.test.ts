@@ -8,13 +8,13 @@ const covered = EVAL_OFFERS.filter((offer) => !offer.knownMiss);
 const knownMisses = EVAL_OFFERS.filter((offer) => offer.knownMiss);
 
 describe("eval set", () => {
-  it("has 43 labelled offers with the required mix and unique ids", () => {
+  it("has 55 labelled offers with the required mix and unique ids", () => {
     const inGroup = (group: string) => EVAL_OFFERS.filter((offer) => offer.group === group).length;
-    expect(EVAL_OFFERS).toHaveLength(43);
+    expect(EVAL_OFFERS).toHaveLength(55);
     expect(inGroup("scam")).toBeGreaterThanOrEqual(12);
     expect(inGroup("legit")).toBeGreaterThanOrEqual(12);
     expect(inGroup("adversarial")).toBeGreaterThanOrEqual(6);
-    expect(new Set(EVAL_OFFERS.map((offer) => offer.id)).size).toBe(43);
+    expect(new Set(EVAL_OFFERS.map((offer) => offer.id)).size).toBe(55);
   });
 
   it.each(covered.map((offer) => [offer.id, offer] as const))("%s", (_id, offer) => {
@@ -52,12 +52,12 @@ describe("eval set", () => {
   it("matches the recorded tuned precision and recall", () => {
     const results = evaluateAll();
     expect(confusion(results, ["medium", "high"])).toEqual({
-      truePositives: 17,
+      truePositives: 23,
       falsePositives: 1,
       falseNegatives: 1,
-      trueNegatives: 24,
-      precision: 17 / 18,
-      recall: 17 / 18,
+      trueNegatives: 30,
+      precision: 23 / 24,
+      recall: 23 / 24,
     });
   });
 });
