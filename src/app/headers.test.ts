@@ -144,3 +144,15 @@ describe("src/proxy.ts", () => {
     expect(readFileSync("src/app/layout.tsx", "utf8")).toContain("await connection();");
   });
 });
+
+describe("favicon", () => {
+  it("serves the existing 192px app icon at /favicon.ico, outside the proxy", async () => {
+    const { REWRITES } = await import("../../next.config");
+    expect(REWRITES).toEqual([{ source: "/favicon.ico", destination: "/icons/icon-192.png" }]);
+    expect(await nextConfig.rewrites?.()).toEqual(REWRITES);
+    expect(readFileSync("public/icons/icon-192.png").subarray(1, 4).toString()).toBe("PNG");
+    // the proxy matcher skips paths with a file extension, so /favicon.ico never gets a CSP nonce
+    const source = (proxyConfig.matcher[0] as { source: string }).source;
+    expect(new RegExp(`^${source}$`).test("/favicon.ico")).toBe(false);
+  });
+});

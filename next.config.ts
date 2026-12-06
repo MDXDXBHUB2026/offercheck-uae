@@ -31,7 +31,14 @@ export const REDIRECTS = [
   { source: "/vault", destination: "/check", permanent: true },
 ];
 
+// Browsers ask for /favicon.ico before they read the page's icon links. It serves the existing 192px
+// app icon (no new design); the proxy matcher skips paths with a file extension, so no CSP nonce work.
+export const REWRITES = [{ source: "/favicon.ico", destination: "/icons/icon-192.png" }];
+
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return REWRITES;
+  },
   async redirects() {
     return REDIRECTS;
   },
