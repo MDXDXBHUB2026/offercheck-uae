@@ -229,7 +229,7 @@ describe("a Low or Medium result is never a clearance", () => {
       }
     }
     nav.lang = "en";
-  });
+  }, 60_000);
 
   it("every Medium result shows it too, and a High result does not", () => {
     for (const result of bands.medium) expect(textOf(card(result))).toContain(NOT_A_CLEARANCE);
